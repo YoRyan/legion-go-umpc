@@ -2,7 +2,7 @@ This repository documents my ongoing attempt to turn the 1st-generation Lenovo L
 
 [Other efforts](https://github.com/aarron-lee/legion-go-tricks) have focused on porting SteamOS to this device and reinstating all the "gamer" features, like RGB lighting and fan curves. I am focusing on the desktop and tablet use cases.
 
-The target platform is Fedora Silverblue with the GNOME desktop. I use a 3D-printed keyboard cover sold by [Tango Tactical](https://www.etsy.com/listing/1897686079/lenovo-legion-go-1-keyboard-attachment) that connects via Bluetooth.
+The target platform is Fedora Silverblue with the GNOME desktop. To type comfortably, I use a NuPhy Air60 mechanical keyboard connected via Bluetooth. Previously, I have used a 3D-printed keyboard cover sold by [Tango Tactical](https://www.etsy.com/listing/1897686079/lenovo-legion-go-1-keyboard-attachment).
 
 ## Disk encryption
 
