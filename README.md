@@ -17,25 +17,6 @@ rd.luks.options=discard,keyfile-timeout=10s
 rd.luks.uuid=luks-LUKS_UUID rd.luks.key=LUKS_UUID=/keyfile:UUID=USB_UUID
 ```
 
-## Better Wi-Fi driver for MT7922
-
-The onboard Mediatek Wi-Fi has awful performance with the mainline Linux driver. (As of kernel 7.2, it's barely even functional with my hardware.) As an alternative, switch to the out-of-tree, OpenWrt-derived mt76 [driver](https://github.com/morrownr/mt76). I've created spec files to build the necessary rpm's for Silverblue:
-
-```sh
-cd rpms/morrownr-mt76/
-spectool -g morrownr-mt76.spec
-fedpkg local
-sudo rpm-ostree install ./x86_64/morrownr-mt76-blah.x86_64.rpm
-cd ../morrownr-mt76-kmod/
-spectool -g morrownr-mt76-kmod.spec
-fedpkg local
-sudo rpm-ostree install ./x86_64/morrownr-mt76-kmod-blah.x86_64.rpm
-# Blacklist the mainline driver (if not already done).
-sudo rpm-ostree kargs --append=rd.driver.blacklist=mt7921e
-```
-
-There is currently no solution for automatic builds with kernel updates; you'll have to build new packages yourself.
-
 ## tablet-switch.service
 
 Although all of the LGo's accelerometers work out of the box, GNOME does not consider the device a convertible, and therefore will not auto-rotate the screen or display the on-screen keyboard. GNOME will only do these things if one of the connected input devices emits the `SW_TABLET_MODE` event. (This is not true of many x86 convertibles, and certainly not of the LGo.)
